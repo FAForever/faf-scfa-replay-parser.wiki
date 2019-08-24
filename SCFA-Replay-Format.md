@@ -2,18 +2,18 @@
 
 - Replay is stored in little endian.
 
-Replay can contain values:
+### Replay can contain values:
 - strings (mostly in UTF8)
 - integers
 - unsigned integers
 - short
 - float
-- boolean
-- NULL values
+- bool
+- null values
 - Dictionaries
-- LUA
+  - LUA - way to determine how data should we parse
 
-Constants for LUA:
+### Constants for LUA:
 - float - 0 
 - string = 1
 - null = 2
@@ -21,11 +21,17 @@ Constants for LUA:
 - dictionary = 4
 - end = 5
 
-Dictionary is key value storage:
+
+### How to parse LUA:
+- read 1 byte and determine which type will be next
+- parse value
+
+
+### Dictionary is key value storage:
 - key - type LUA
 - value - type LUA
 
-Parsing:
+### Dictionary Parsing:
 - read one byte to determine if we're at the end
 - if type is not end, parse it as LUA and store it like key
 - parse value as LUA and store it as key
