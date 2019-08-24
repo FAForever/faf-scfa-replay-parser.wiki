@@ -1,0 +1,54 @@
+## Basics:
+
+- Replay is stored in little endian.
+
+Replay can contain values:
+- strings (mostly in UTF8)
+- integers
+- unsigned integers
+- short
+- float
+- boolean
+- NULL values
+- Dictionaries
+- LUA
+
+Constants for dictionary:
+- float - 0 
+- string = 1
+- null = 2
+- bool = 3
+- dictionary = 4
+- end = 5
+
+Dictionary:
+- key - type LUA
+- value - type LUA
+
+Parsing:
+- read one byte to determine if we're at the end
+- if type is not end, parse it as key
+- parse value
+
+## Replay is divided into two parts header and body.
+
+Header has information about:
+- game version
+- replay version
+- map name
+- mods
+- scenario
+- players
+- was cheats enabled
+- number of armies
+- armies
+- random game seed
+
+Body has information about what's going on in game. It contains stream of small commands. Each command has structure:
+- type
+- length
+- data
+
+
+Known problems:
+  1. strings are usually in UTF-8, but it's not true, old replays might have different encodings.
