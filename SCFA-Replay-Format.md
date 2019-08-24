@@ -13,7 +13,7 @@ Replay can contain values:
 - Dictionaries
 - LUA
 
-Constants for dictionary:
+Constants for LUA:
 - float - 0 
 - string = 1
 - null = 2
@@ -21,18 +21,22 @@ Constants for dictionary:
 - dictionary = 4
 - end = 5
 
-Dictionary:
+Dictionary is key value storage:
 - key - type LUA
 - value - type LUA
 
 Parsing:
 - read one byte to determine if we're at the end
-- if type is not end, parse it as key
-- parse value
+- if type is not end, parse it as LUA and store it like key
+- parse value as LUA and store it as key
 
-## Replay is divided into two parts header and body.
+Note: never seen dictionary to be as key.
 
-Header has information about:
+## Replay Format
+
+Replay is divided into two parts header and body.
+
+### Header has information about:
 - game version
 - replay version
 - map name
@@ -44,7 +48,7 @@ Header has information about:
 - armies
 - random game seed
 
-Body has information about what's going on in game. It contains stream of small commands. Each command has structure:
+### Body has information about what's going on in game. It contains stream of small commands. Each command has structure:
 - type
 - length
 - data
