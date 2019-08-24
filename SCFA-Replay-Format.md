@@ -11,19 +11,19 @@
 - bool
 - null values
 - Dictionaries
-  - LUA - way to determine how data should we parse
+- LUA
+
 
 ### Constants for LUA:
-- float - 0 
+- float = 0 
 - string = 1
 - null = 2
 - bool = 3
 - dictionary = 4
 - end = 5
 
-
 ### How to parse LUA:
-- read 1 byte and determine which type will be next
+- read 1 byte and determine which type will be next (see constants for LUA)
 - parse value
 
 
