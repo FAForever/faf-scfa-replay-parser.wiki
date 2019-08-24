@@ -42,7 +42,9 @@ Note: never seen dictionary to be as key.
 
 Replay is divided into two parts header and body.
 
-### Header has information about:
+### Header
+
+Header has information about:
 - game version
 - replay version
 - map name
@@ -54,7 +56,8 @@ Replay is divided into two parts header and body.
 - armies
 - random game seed
 
-### Body has information about what's going on in game. It contains stream of small commands. Each command has structure:
+### Body 
+Body has information about what's going on in game. It contains stream of small commands. Each command has structure:
 - type
 - length
 - data
